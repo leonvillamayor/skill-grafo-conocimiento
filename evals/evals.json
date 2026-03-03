@@ -1,0 +1,71 @@
+{
+  "skill_name": "skill-grafo-conocimiento",
+  "version": "2.0.0",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Tengo mis documentos de arquitectura de software en /home/javier/Documentos/arquitectura/ (hay PDFs y markdown). Quiero construir un grafo de conocimiento que me muestre cómo se relacionan los documentos entre sí y encuentre los conceptos que se repiten. ¿Cuál es la arquitectura recomendada en 2026 y cómo lo hago?",
+      "expected_output": "El skill debe recomendar LightRAG como arquitectura principal para 2026, guiar con comandos concretos, explicar el chunking contextual como estrategia recomendada, mostrar las opciones de almacenamiento (Neo4j para producción, NetworkX para desarrollo) y el dual-level retrieval local/global.",
+      "files": [],
+      "assertions": [
+        "La respuesta menciona LightRAG como arquitectura recomendada",
+        "Se menciona chunking contextual o contextual chunking",
+        "La respuesta incluye al menos una opción de base de datos de grafos (Neo4j o FalkorDB)",
+        "Se explican los modos de consulta local/global/hybrid",
+        "La respuesta incluye instrucciones de instalación con pip"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Tenemos un bucket S3 llamado 'empresa-docs' con miles de PDFs de políticas y manuales en la carpeta 'politicas/'. Necesitamos que los agentes de IA puedan hacer preguntas sobre estos documentos, encontrar relaciones entre ellos, y exponer esto como un servidor MCP para Claude Code. ¿Cómo lo configuramos?",
+      "expected_output": "El skill debe mostrar cómo configurar para S3 con boto3, el multi-agent builder, y cómo exponer el grafo via servidor MCP con FastMCP para Claude Code. Debe incluir la configuración JSON de MCP.",
+      "files": [],
+      "assertions": [
+        "La respuesta incluye configuración para source='s3' o traverse_s3_bucket",
+        "Se menciona boto3 como dependencia",
+        "La respuesta incluye configuración del servidor MCP (FastMCP o mcp)",
+        "Se muestra la configuración JSON para Claude Code mcpServers",
+        "Se explica cómo consultar el grafo una vez construido"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Tengo una carpeta con documentos técnicos de mi proyecto. Algunos documentos hacen preguntas y otros tienen las respuestas. Quiero que el grafo detecte automáticamente estas relaciones pregunta-respuesta entre documentos diferentes. También me interesa saber si hay soporte para grafos temporales por si los documentos se actualizan con el tiempo.",
+      "expected_output": "El skill debe explicar la detección Q&A, cómo activarla, y también introducir Graphiti/Zep para grafos temporales con modelo bi-temporal, incluyendo código de ejemplo para ambas funcionalidades.",
+      "files": [],
+      "assertions": [
+        "La respuesta explica la detección de pares pregunta-respuesta",
+        "Se menciona la relación ANSWERS en el grafo",
+        "La respuesta introduce Graphiti o grafos temporales bi-temporal",
+        "Se menciona valid_from o valid_to para relaciones temporales",
+        "La respuesta incluye código Python de ejemplo"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Quiero usar FalkorDB en lugar de Neo4j para mi grafo de conocimiento porque necesito consultas muy rápidas (sub-50ms) para un sistema de agentes en tiempo real. ¿Cómo configuro el skill con FalkorDB y cuáles son las ventajas vs Neo4j?",
+      "expected_output": "El skill debe explicar FalkorDB, sus ventajas (sub-50ms, open-source, real-time), mostrar el código de configuración FalkorDBGraphStore, comparar con Neo4j, y mostrar cómo hacer búsqueda híbrida.",
+      "files": [],
+      "assertions": [
+        "La respuesta explica FalkorDB y menciona sub-50ms",
+        "Se muestra código de FalkorDBGraphStore o falkordb",
+        "La respuesta compara FalkorDB con Neo4j",
+        "Se menciona la búsqueda híbrida (vector + grafo)",
+        "La respuesta incluye instrucciones de instalación (pip install falkordb)"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Estoy construyendo un sistema multi-agente donde varios agentes de IA colaboran en un proyecto. Quiero usar un grafo de conocimiento como protocolo de comunicación entre los agentes, donde cada agente pueda leer y escribir contexto estructurado. ¿Cómo implemento esto con el skill de grafo de conocimiento?",
+      "expected_output": "El skill debe explicar el patrón de grafos como protocolo de comunicación (Vishal Mysore, 2026), mostrar AgenticGraphProtocol con subgrafos de contexto, suposiciones, riesgos e intención, y el patrón self-evolving knowledge graph.",
+      "files": [],
+      "assertions": [
+        "La respuesta explica el patrón de grafo como protocolo de comunicación entre agentes",
+        "Se mencionan subgrafos con contexto, suposiciones o intención",
+        "La respuesta incluye el patrón AgenticGraphProtocol o similar",
+        "Se menciona grafos auto-evolutivos (self-evolving) o actualización incremental",
+        "La respuesta incluye código Python de ejemplo"
+      ]
+    }
+  ]
+}
